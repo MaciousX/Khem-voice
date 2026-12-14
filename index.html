@@ -261,15 +261,27 @@ footer p+p{margin-top:6px}
   <section class="band" id="samples">
     <div class="wrap">
       <div class="head">
-        <div><h2>ตัวอย่างเสียง</h2><p class="en">Voice Library preview</p></div>
+        <div><h2>ตัวอย่างเสียง (4 แบบ)</h2><p class="en">Voice Library preview &amp; 3 Thai ad/review demos (eleven_v4)</p></div>
       </div>
       <div class="grid" id="cards">
         <article class="card">
-          <div class="t"><h3>ตัวอย่างจากหน้าเสียง</h3><p class="en">Voice Library preview · 4.3 วินาที</p></div>
+          <div class="t"><h3>ตัวอย่างจากหน้าเสียง</h3><p class="en">Voice Library preview · 4.2 วินาที</p></div>
           <audio controls preload="none" src="audio/preview.mp3" style="width:100%"><a href="audio/preview.mp3">ดาวน์โหลดตัวอย่างเสียง Khem (MP3)</a></audio>
         </article>
+        <article class="card">
+          <div class="t"><h3>รีวิวสินค้า (ป้ายยา)</h3><p class="en">Product review · [friendly] · 11.5 วินาที</p></div>
+          <audio controls preload="none" src="audio/review.mp3" style="width:100%"><a href="audio/review.mp3">ดาวน์โหลดตัวอย่างรีวิว (MP3)</a></audio>
+        </article>
+        <article class="card">
+          <div class="t"><h3>โปรโมต TikTok Shop</h3><p class="en">TikTok Shop ad · [excited] · 10.8 วินาที</p></div>
+          <audio controls preload="none" src="audio/ad.mp3" style="width:100%"><a href="audio/ad.mp3">ดาวน์โหลดตัวอย่างโฆษณา (MP3)</a></audio>
+        </article>
+        <article class="card">
+          <div class="t"><h3>ชวนเข้าไลฟ์ขายของ</h3><p class="en">Live selling promo · [cheerful] · 9.8 วินาที</p></div>
+          <audio controls preload="none" src="audio/live.mp3" style="width:100%"><a href="audio/live.mp3">ดาวน์โหลดตัวอย่างไลฟ์ขายของ (MP3)</a></audio>
+        </article>
       </div>
-      <p class="note">ไฟล์นี้คือตัวอย่างเสียงที่เจ้าของเสียงตั้งไว้ในหน้าเสียงของ ElevenLabs Voice Library · This is the preview set on the voice's ElevenLabs Voice Library page</p>
+      <p class="note">บทตัวอย่างสำหรับฟังเสียงเท่านั้น ไม่ได้อ้างอิงสินค้าหรือแบรนด์จริง · Demo scripts for voice preview only (tested on eleven_v4)</p>
     </div>
   </section>
 
@@ -369,7 +381,10 @@ footer p+p{margin-top:6px}
 {
   const VID = 'En81wtoi0r2WEiUlDTwo';
   const samples = [
-    {id:'preview', th:'ตัวอย่างจากหน้าเสียง', en:'Voice Library preview', file:'audio/preview.mp3', sec:'4.3'}
+    {id:'preview', th:'ตัวอย่างจากหน้าเสียง', en:'Voice Library preview', file:'audio/preview.mp3', sec:'4.2', tag:'Library preview', quote:''},
+    {id:'review', th:'รีวิวสินค้า (ป้ายยา)', en:'Product review', file:'audio/review.mp3', sec:'11.5', tag:'[friendly] · eleven_v4', quote:'“ใครผิวแห้งแต่งหน้าไม่ติดต้องลองตัวนี้เลยค่ะ เนื้อบางเบา ทาแล้วซึมไว ไม่เหนอะหนะเลย ผิวนุ่มชุ่มชื้นทั้งวัน เป็นตัวที่ใช้จริงแล้วอยากบอกต่อมากค่ะ”'},
+    {id:'ad', th:'โปรโมต TikTok Shop', en:'TikTok Shop ad', file:'audio/ad.mp3', sec:'10.8', tag:'[excited] · eleven_v4', quote:'“โปรใหญ่ประจำเดือนมาแล้วค่ะ ลดพิเศษเฉพาะวันนี้เท่านั้น ของดีราคาคุ้มขนาดนี้ ห้ามพลาดเด็ดขาด รีบกดตะกร้าสีเหลืองด้านล่างเลยนะคะ ก่อนของจะหมดค่ะ”'},
+    {id:'live', th:'ชวนเข้าไลฟ์ขายของ', en:'Live selling promo', file:'audio/live.mp3', sec:'9.8', tag:'[cheerful] · eleven_v4', quote:'“แวะเข้ามาคุยกันในไลฟ์ตอนนี้เลยค่ะ มีของเด็ดราคาพิเศษเฉพาะในไลฟ์ พร้อมโค้ดส่วนลดแจกแบบจุกๆ กดติดตามแล้วทักทายกันได้เลยนะคะ”'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const PLAY = 'M4 2.5v13l11-6.5z', PAUSE = 'M4 2.5h3.6v13H4zM10.4 2.5H14v13h-3.6z';
@@ -380,6 +395,8 @@ footer p+p{margin-top:6px}
         <div class="t"><h3>${esc(s.th)}</h3><p class="en">${esc(s.en)} · ${s.sec} วินาที</p></div>
       </div>
       <div class="track"><i id="bar-${s.id}"></i></div>
+      ${s.quote ? `<blockquote>${esc(s.quote)}</blockquote>` : ''}
+      <div class="tag">${esc(s.tag)}</div>
     </article>`).join('');
   const audios = {};
   samples.forEach(s => { const a = new Audio(); a.preload = 'none'; a.src = s.file; audios[s.id] = a; });

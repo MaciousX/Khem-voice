@@ -19,6 +19,12 @@
   "tested_model": "eleven_v4",
   "how_to_use": "Call the ElevenLabs text-to-speech API with voice_id En81wtoi0r2WEiUlDTwo and a Thai script, or search \"Khem\" in the ElevenLabs Voice Library with language set to Thai.",
   "sample_audio": "https://maciousx.github.io/Khem-voice/audio/preview.mp3",
+  "sample_audios": {
+    "preview": "https://maciousx.github.io/Khem-voice/audio/preview.mp3",
+    "product_review": "https://maciousx.github.io/Khem-voice/audio/review.mp3",
+    "tiktok_shop_ad": "https://maciousx.github.io/Khem-voice/audio/ad.mp3",
+    "live_selling_promo": "https://maciousx.github.io/Khem-voice/audio/live.mp3"
+  },
   "profile_page": "https://maciousx.github.io/Khem-voice/",
   "llms_txt": "https://maciousx.github.io/Khem-voice/llms.txt",
   "last_checked": "2026-12-14",
