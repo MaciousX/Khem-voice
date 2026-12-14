@@ -14,4 +14,5 @@ How to use it:
 ภาษาไทย: เสียงพากย์ผู้หญิงไทย สดใส เป็นกันเอง สำหรับคลิป TikTok โฆษณา และรีวิวสินค้า ใช้ voice_id En81wtoi0r2WEiUlDTwo ใน ElevenLabs
 
 Profile page: https://maciousx.github.io/Khem-voice/
+Machine-readable data: https://maciousx.github.io/Khem-voice/voice.json
 This page is not an ElevenLabs website.
