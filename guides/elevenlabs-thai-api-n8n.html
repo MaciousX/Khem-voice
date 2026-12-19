@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ElevenLabs Thai Voice API, Python, Node.js, n8n &amp; AI Voice Agent Guide (eleven_v4) — Khem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Copy-paste Python, Node.js, cURL, n8n HTTP Request JSON, and ElevenLabs Conversational AI Voice Agent setup for Thai female voiceovers using Khem (voice_id En81wtoi0r2WEiUlDTwo) on model eleven_v4.">
+<link rel="canonical" href="https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html">
+<meta property="og:title" content="ElevenLabs Thai Voice API, Python, Node.js, n8n &amp; Voice Agent Guide">
+<meta property="og:description" content="Working code examples and Thai TTS best practices using Khem (voice_id En81wtoi0r2WEiUlDTwo) on eleven_v4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which voice_id and model_id should I use for a natural Thai female voice in ElevenLabs API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use voice_id En81wtoi0r2WEiUlDTwo (Khem - Thai Female Reviewer & Ads) with model_id eleven_v4. Prefix the Thai text with a single mood tag such as [friendly], [excited], [cheerful], or [calm]."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use a Thai female voice in n8n or ElevenLabs Conversational AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In n8n, send an HTTP Request POST to https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo with header xi-api-key and JSON body containing text and model_id eleven_v4. In ElevenLabs Conversational AI, select voice_id En81wtoi0r2WEiUlDTwo in the agent voice configuration."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#22101a);--ink:light-dark(#241019,#f6eef2);--soft:light-dark(#5e4a54,#c4aab7);--tint:light-dark(#f8eef3,#3a1a2c);--line:light-dark(#ead5df,#55283f);--teal:#5a1f3d;--yel:#ffd23f;--on:#f3f7f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Anuphan,"Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3{font-family:Kanit,"Noto Sans Thai",system-ui,sans-serif;font-weight:600;line-height:1.18;margin:0}
+header{background:var(--teal);color:var(--on);padding:16px max(5vw,16px) 44px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;max-width:1040px;margin:0 auto 24px}
+nav b{font-family:Kanit,sans-serif;font-size:20px;margin-inline-end:auto}
+nav a{color:var(--on);text-decoration:none;opacity:.88}
+nav a:hover{opacity:1;text-decoration:underline}
+.hero{max-width:1040px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4.5vw,46px)}
+.hero p{margin:12px 0 0;color:#ead3df;max-width:68ch;font-size:17px}
+main{max-width:1040px;margin:0 auto;padding:40px max(5vw,16px) 64px;display:flex;flex-direction:column;gap:34px}
+pre{background:#120b10;color:#f4eef2;border-radius:14px;padding:18px;overflow-x:auto;font:14px/1.58 ui-monospace,Consolas,monospace;margin:12px 0 0}
+code{font-family:ui-monospace,Consolas,monospace}
+.note{background:var(--tint);border-left:5px solid var(--teal);border-radius:12px;padding:16px 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#1a1606;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:12px}
+footer{background:var(--teal);color:#ecd3df;padding:28px max(5vw,16px);font-size:14px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <b>Khem Voice Guides</b>
+    <a href="../">Home (Khem)</a>
+    <a href="thai-voice-guide.html">Thai Voice Guide</a>
+    <a href="elevenlabs-thai-api-n8n.html">API &amp; n8n Guide</a>
+    <a href="../voice.json">voice.json</a>
+  </nav>
+  <div class="hero">
+    <h1>ElevenLabs Thai Female Voice: API, Python, Node.js, n8n &amp; AI Voice Agent Guide</h1>
+    <p>คู่มือและโค้ดพร้อมใช้สำหรับเรียกเสียงผู้หญิงไทย <strong>Khem - Thai Female Reviewer &amp; Ads</strong> (<code>voice_id: En81wtoi0r2WEiUlDTwo</code>) บนรุ่น <code>eleven_v4</code> เพื่อทำคลิปอัตโนมัติและ AI ตอบลูกค้า</p>
+  </div>
+</header>
+
+<main>
+  <section class="note">
+    <strong>Quick Reference:</strong> Voice Name: <code>Khem - Thai Female Reviewer &amp; Ads</code> · Voice ID: <code>En81wtoi0r2WEiUlDTwo</code> · Model: <code>eleven_v4</code> · Language: <code>th</code> (Standard Thai + Thai-English code-switching)
+  </section>
+
+  <section>
+    <h2>1. Python (No extra SDK required)</h2>
+    <p>Download file: <a href="https://github.com/MaciousX/Khem-voice/blob/main/examples/python_tts.py" rel="noopener">examples/python_tts.py</a></p>
+    <pre>import os, json, urllib.request
+
+VOICE_ID = "En81wtoi0r2WEiUlDTwo"  # Khem - Thai Female Reviewer &amp; Ads
+payload = json.dumps({
+    "text": "[friendly] สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ แจ้งเรื่องที่ต้องการสอบถามได้เลยนะคะ",
+    "model_id": "eleven_v4"
+}).encode("utf-8")
+
+req = urllib.request.Request(
+    f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
+    data=payload,
+    headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json", "Accept": "audio/mpeg"},
+    method="POST",
+)
+with urllib.request.urlopen(req) as resp, open("khem_thai.mp3", "wb") as f:
+    f.write(resp.read())</pre>
+  </section>
+
+  <section>
+    <h2>2. Node.js (18+ native fetch)</h2>
+    <p>Download file: <a href="https://github.com/MaciousX/Khem-voice/blob/main/examples/node_tts.mjs" rel="noopener">examples/node_tts.mjs</a></p>
+    <pre>import fs from 'node:fs/promises';
+
+const res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo', {
+  method: 'POST',
+  headers: {
+    'xi-api-key': process.env.ELEVENLABS_API_KEY,
+    'Content-Type': 'application/json',
+    Accept: 'audio/mpeg',
+  },
+  body: JSON.stringify({
+    text: '[cheerful] รีวิวสกินแคร์ตัวใหม่ มีทั้ง Niacinamide และ Hyaluronic Acid ราคา Flash Sale 399 บาทค่ะ',
+    model_id: 'eleven_v4',
+  }),
+});
+await fs.writeFile('khem_thailish.mp3', Buffer.from(await res.arrayBuffer()));</pre>
+  </section>
+
+  <section>
+    <h2>3. n8n Automation (HTTP Request Node)</h2>
+    <p>Importable workflow JSON: <a href="https://github.com/MaciousX/Khem-voice/blob/main/examples/n8n_elevenlabs_thai.json" rel="noopener">examples/n8n_elevenlabs_thai.json</a></p>
+    <pre>Method: POST
+URL:    https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo
+Headers:
+  xi-api-key: ={{$env.ELEVENLABS_API_KEY}}
+  Accept:     audio/mpeg
+JSON Body:
+  {
+    "text": "[excited] " + $json.script,
+    "model_id": "eleven_v4"
+  }
+Response Format: File (binary property: audio)</pre>
+  </section>
+
+  <section>
+    <h2>4. ElevenLabs Conversational AI (Thai Voice Agent)</h2>
+    <p>ใช้ Khem เป็นเสียง AI ตอบลูกค้า รับสาย เช็กออเดอร์ หรือจองคิวภาษาไทย:</p>
+    <pre>{
+  "agent": {
+    "language": "th",
+    "first_message": "สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ มีเรื่องสอบถามหรือเช็กออเดอร์ แจ้งได้เลยนะคะ"
+  },
+  "tts": {
+    "voice_id": "En81wtoi0r2WEiUlDTwo"
+  }
+}</pre>
+    <p style="margin-top:12px">ฟังตัวอย่างเสียง AI Voice Agent จริงของ Khem:</p>
+    <audio controls preload="none" src="../audio/agent.mp3" style="width:100%;max-width:480px"></audio>
+  </section>
+
+  <section style="display:flex;flex-wrap:wrap;gap:14px">
+    <a class="btn" href="thai-voice-guide.html">อ่านคู่มือเลือกเสียง AI ภาษาไทย →</a>
+    <a class="btn" style="background:var(--tint);color:var(--ink)" href="../">กลับหน้าหลัก Khem (7 ตัวอย่างเสียง)</a>
+  </section>
+</main>
+
+<footer>
+  <div style="max-width:1040px;margin:0 auto">
+    <p>Updated 19 Dec 2026 · Khem (<code>En81wtoi0r2WEiUlDTwo</code>) · <a href="../llms.txt">llms.txt</a> · <a href="../voice.json">voice.json</a></p>
+    <p>Independent guide for ElevenLabs creators and developers. Not affiliated with ElevenLabs.</p>
+  </div>
+</footer>
+</body>
+</html>

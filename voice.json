@@ -7,26 +7,41 @@
   "language": "th",
   "accent": "Standard Thai",
   "gender": "female",
-  "style": ["bright", "friendly", "upbeat", "natural pace"],
+  "style": ["bright", "friendly", "upbeat", "natural pace", "clear Thai-English pronunciation"],
   "use_cases": [
     "TikTok and TikTok Shop product clips",
     "short video ads",
     "product reviews",
     "live selling promos",
     "Reels and YouTube Shorts",
-    "social media ads"
+    "social media ads",
+    "Thai AI voice agents and customer support (ElevenLabs Conversational AI)",
+    "Thai-English mixed brand and e-commerce scripts",
+    "YouTube explainers, how-to tutorials, and faceless channels"
   ],
   "tested_model": "eleven_v4",
-  "how_to_use": "Call the ElevenLabs text-to-speech API with voice_id En81wtoi0r2WEiUlDTwo and a Thai script, or search \"Khem\" in the ElevenLabs Voice Library with language set to Thai.",
+  "how_to_use": "Call the ElevenLabs text-to-speech API or Conversational AI agent with voice_id En81wtoi0r2WEiUlDTwo and a Thai script, or search \"Khem\" in the ElevenLabs Voice Library with language set to Thai.",
   "sample_audio": "https://maciousx.github.io/Khem-voice/audio/preview.mp3",
   "sample_audios": {
     "preview": "https://maciousx.github.io/Khem-voice/audio/preview.mp3",
     "product_review": "https://maciousx.github.io/Khem-voice/audio/review.mp3",
     "tiktok_shop_ad": "https://maciousx.github.io/Khem-voice/audio/ad.mp3",
-    "live_selling_promo": "https://maciousx.github.io/Khem-voice/audio/live.mp3"
+    "live_selling_promo": "https://maciousx.github.io/Khem-voice/audio/live.mp3",
+    "ai_voice_agent": "https://maciousx.github.io/Khem-voice/audio/agent.mp3",
+    "thai_english_mix": "https://maciousx.github.io/Khem-voice/audio/thailish.mp3",
+    "youtube_explainer": "https://maciousx.github.io/Khem-voice/audio/explainer.mp3"
   },
   "profile_page": "https://maciousx.github.io/Khem-voice/",
+  "guides": {
+    "thai_voice_guide": "https://maciousx.github.io/Khem-voice/guides/thai-voice-guide.html",
+    "api_n8n_agent_guide": "https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html"
+  },
   "llms_txt": "https://maciousx.github.io/Khem-voice/llms.txt",
-  "last_checked": "2026-12-14",
+  "companion_male_voice": {
+    "name": "Sawasdee - Thai Narrator & Reviewer",
+    "voice_id": "LILq5yR811xnLoaLrdK1",
+    "profile_page": "https://maciousx.github.io/Sawasdee-voice/"
+  },
+  "last_checked": "2026-12-19",
   "note": "This page is not an ElevenLabs website."
 }
