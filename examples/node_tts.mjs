@@ -19,14 +19,15 @@ if (!apiKey) {
   throw new Error('Set ELEVENLABS_API_KEY before running.');
 }
 
-const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}`, {
+// eleven_v4 is served by the Text to Dialogue endpoint
+const res = await fetch('https://api.elevenlabs.io/v1/text-to-dialogue', {
   method: 'POST',
   headers: {
     'xi-api-key': apiKey,
     'Content-Type': 'application/json',
     Accept: 'audio/mpeg',
   },
-  body: JSON.stringify({ text, model_id: MODEL_ID }),
+  body: JSON.stringify({ model_id: MODEL_ID, inputs: [{ text, voice_id: VOICE_ID }] }),
 });
 
 if (!res.ok) {

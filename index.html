@@ -320,9 +320,21 @@ footer p+p{margin-top:6px}
       <div class="guide-grid">
         <a class="guide-card" href="guides/thai-voice-guide.html">
           <span class="k">Guide · เปรียบเทียบตามงาน</span>
-          <h3>คู่มือเลือกเสียง AI ภาษาไทย ElevenLabs (2026)</h3>
-          <p class="en">ตารางเทียบเลือกเสียงไทยตามลักษณะงาน: โฆษณา TikTok, รีวิวสินค้า, AI Voice Agent, อ่านไทยปนอังกฤษ, YouTube Explainer และเสียงผู้ชายคู่กัน (Sawasdee)</p>
+          <h3>เลือกเสียง AI ภาษาไทย ElevenLabs ตัวไหนดี</h3>
+          <p class="en">เทียบ 10 เสียงไทยตามงาน ทั้งของเราและของคนอื่น พร้อม Voice ID ยอดใช้งาน และบททดสอบ</p>
           <span class="go">อ่านคู่มือเลือกเสียง →</span>
+        </a>
+        <a class="guide-card" href="guides/thai-female-voice-tiktok-ads.html">
+          <span class="k">TikTok · บทพร้อมใช้</span>
+          <h3>เสียง AI ผู้หญิงไทย สำหรับโฆษณา TikTok</h3>
+          <p class="en">เลือกเสียงให้ตรงกับคลิป พร้อมบทพากย์ 3 แบบ ตัวอย่างเสียงจริง และเรื่องที่ต้องเช็กก่อนโพสต์</p>
+          <span class="go">ดูบทและฟังเสียง →</span>
+        </a>
+        <a class="guide-card" href="guides/ai-customer-service-thai-voice.html">
+          <span class="k">AI Voice Agent · ร้านค้า</span>
+          <h3>ทำ AI ตอบลูกค้าภาษาไทยด้วย ElevenLabs</h3>
+          <p class="en">เลือกเสียง ตั้งค่ารุ่นที่รองรับไทย บทพูด 6 สถานการณ์ และรายการทดสอบก่อนเปิดใช้</p>
+          <span class="go">ดูวิธีตั้งค่า →</span>
         </a>
         <a class="guide-card" href="guides/elevenlabs-thai-api-n8n.html">
           <span class="k">Developer · Automation</span>
@@ -401,10 +413,10 @@ footer p+p{margin-top:6px}
         <h2>เรียกผ่าน API</h2>
         <p class="en">ElevenLabs text-to-speech (<a href="guides/elevenlabs-thai-api-n8n.html">ดูโค้ด Python, Node.js, n8n</a>)</p>
         <p style="margin-top:16px">ใส่ API key ของคุณเองแทน $ELEVENLABS_API_KEY</p>
-        <div class="codebox"><button class="mini" type="button" data-copy-from="curl">Copy</button><pre id="curl">curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo" \
+        <div class="codebox"><button class="mini" type="button" data-copy-from="curl">Copy</button><pre id="curl">curl -X POST "https://api.elevenlabs.io/v1/text-to-dialogue" \
   -H "xi-api-key: $ELEVENLABS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"text": "[excited] โปรใหญ่ของเดือนนี้มาแล้วค่ะ", "model_id": "eleven_v4"}' \
+  -d '{"model_id": "eleven_v4", "inputs": [{"voice_id": "En81wtoi0r2WEiUlDTwo", "text": "[excited] โปรใหญ่ของเดือนนี้มาแล้วค่ะ"}]}' \
   --output voice.mp3</pre></div>
       </div>
     </div>
@@ -427,7 +439,7 @@ footer p+p{margin-top:6px}
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <p>Khem · voice_id En81wtoi0r2WEiUlDTwo · ข้อมูลเช็กล่าสุด 19 Dec 2026</p>
-    <p>คู่มือและข้อมูลสำหรับ AI · Guides &amp; Machine-Readable: <a href="guides/thai-voice-guide.html">คู่มือเลือกเสียงไทย</a> · <a href="guides/elevenlabs-thai-api-n8n.html">คู่มือ API &amp; n8n</a> · <a href="voice.json">voice.json</a> · <a href="llms.txt">llms.txt</a></p>
+    <p>คู่มือและข้อมูลสำหรับ AI · Guides &amp; Machine-Readable: <a href="guides/thai-voice-guide.html">คู่มือเลือกเสียงไทย</a> · <a href="guides/thai-female-voice-tiktok-ads.html">เสียงโฆษณา TikTok</a> · <a href="guides/ai-customer-service-thai-voice.html">AI ตอบลูกค้า</a> · <a href="guides/elevenlabs-thai-api-n8n.html">คู่มือ API &amp; n8n</a> · <a href="voice.json">voice.json</a> · <a href="llms.txt">llms.txt</a></p>
     <p>หน้านี้ไม่ใช่เว็บไซต์ของ ElevenLabs · This page is not an ElevenLabs website</p>
   </div>
 </footer>

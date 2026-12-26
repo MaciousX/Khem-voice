@@ -31,7 +31,7 @@
       "name": "How do I use a Thai female voice in n8n or ElevenLabs Conversational AI?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In n8n, send an HTTP Request POST to https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo with header xi-api-key and JSON body containing text and model_id eleven_v4. In ElevenLabs Conversational AI, select voice_id En81wtoi0r2WEiUlDTwo in the agent voice configuration."
+        "text": "In n8n, send an HTTP Request POST to https://api.elevenlabs.io/v1/text-to-dialogue with header xi-api-key and a JSON body containing model_id eleven_v4 and an inputs list with text and voice_id. In ElevenLabs Agents, select voice_id En81wtoi0r2WEiUlDTwo and a model that supports Thai, such as eleven_v4_turbo."
       }
     }
   ]
@@ -86,12 +86,15 @@ footer a{color:#fff}
 
 VOICE_ID = "En81wtoi0r2WEiUlDTwo"  # Khem - Thai Female Reviewer &amp; Ads
 payload = json.dumps({
-    "text": "[friendly] สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ แจ้งเรื่องที่ต้องการสอบถามได้เลยนะคะ",
-    "model_id": "eleven_v4"
+    "model_id": "eleven_v4",
+    "inputs": [{
+        "text": "[friendly] สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ แจ้งเรื่องที่ต้องการสอบถามได้เลยนะคะ",
+        "voice_id": VOICE_ID
+    }]
 }).encode("utf-8")
 
 req = urllib.request.Request(
-    f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
+    "https://api.elevenlabs.io/v1/text-to-dialogue",
     data=payload,
     headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json", "Accept": "audio/mpeg"},
     method="POST",
@@ -105,7 +108,7 @@ with urllib.request.urlopen(req) as resp, open("khem_thai.mp3", "wb") as f:
     <p>Download file: <a href="https://github.com/MaciousX/Khem-voice/blob/main/examples/node_tts.mjs" rel="noopener">examples/node_tts.mjs</a></p>
     <pre>import fs from 'node:fs/promises';
 
-const res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo', {
+const res = await fetch('https://api.elevenlabs.io/v1/text-to-dialogue', {
   method: 'POST',
   headers: {
     'xi-api-key': process.env.ELEVENLABS_API_KEY,
@@ -113,8 +116,11 @@ const res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2
     Accept: 'audio/mpeg',
   },
   body: JSON.stringify({
-    text: '[cheerful] รีวิวสกินแคร์ตัวใหม่ มีทั้ง Niacinamide และ Hyaluronic Acid ราคา Flash Sale 399 บาทค่ะ',
     model_id: 'eleven_v4',
+    inputs: [{
+      text: '[cheerful] รีวิวสกินแคร์ตัวใหม่ มีทั้ง Niacinamide และ Hyaluronic Acid ราคา Flash Sale 399 บาทค่ะ',
+      voice_id: 'En81wtoi0r2WEiUlDTwo',
+    }],
   }),
 });
 await fs.writeFile('khem_thailish.mp3', Buffer.from(await res.arrayBuffer()));</pre>
@@ -124,15 +130,12 @@ await fs.writeFile('khem_thailish.mp3', Buffer.from(await res.arrayBuffer()));</
     <h2>3. n8n Automation (HTTP Request Node)</h2>
     <p>Importable workflow JSON: <a href="https://github.com/MaciousX/Khem-voice/blob/main/examples/n8n_elevenlabs_thai.json" rel="noopener">examples/n8n_elevenlabs_thai.json</a></p>
     <pre>Method: POST
-URL:    https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo
+URL:    https://api.elevenlabs.io/v1/text-to-dialogue
 Headers:
   xi-api-key: ={{$env.ELEVENLABS_API_KEY}}
   Accept:     audio/mpeg
 JSON Body:
-  {
-    "text": "[excited] " + $json.script,
-    "model_id": "eleven_v4"
-  }
+  ={{ JSON.stringify({ model_id: 'eleven_v4', inputs: [{ text: '[excited] ' + $json.script, voice_id: 'En81wtoi0r2WEiUlDTwo' }] }) }}
 Response Format: File (binary property: audio)</pre>
   </section>
 
@@ -145,6 +148,7 @@ Response Format: File (binary property: audio)</pre>
     "first_message": "สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ มีเรื่องสอบถามหรือเช็กออเดอร์ แจ้งได้เลยนะคะ"
   },
   "tts": {
+    "model_id": "eleven_v4_turbo",
     "voice_id": "En81wtoi0r2WEiUlDTwo"
   }
 }</pre>

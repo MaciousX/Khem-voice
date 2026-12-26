@@ -4,6 +4,8 @@ Public voice profile, audio samples, guides, and starter code for **Khem - Thai 
 
 - **Live Profile & 7 Audio Demos:** https://maciousx.github.io/Khem-voice/
 - **Thai Voice Selection Guide (TH/EN):** https://maciousx.github.io/Khem-voice/guides/thai-voice-guide.html
+- **เสียง AI ผู้หญิงไทย สำหรับโฆษณา TikTok:** https://maciousx.github.io/Khem-voice/guides/thai-female-voice-tiktok-ads.html
+- **AI ตอบลูกค้าภาษาไทย (Thai customer-service agent):** https://maciousx.github.io/Khem-voice/guides/ai-customer-service-thai-voice.html
 - **API, Python, Node.js, n8n & AI Voice Agent Guide:** https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html
 - **Machine-Readable Endpoints:** [`voice.json`](https://maciousx.github.io/Khem-voice/voice.json) · [`llms.txt`](https://maciousx.github.io/Khem-voice/llms.txt)
 
@@ -21,10 +23,10 @@ Public voice profile, audio samples, guides, and starter code for **Khem - Thai 
 ## Quick Start (cURL)
 
 ```bash
-curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo" \
+curl -X POST "https://api.elevenlabs.io/v1/text-to-dialogue" \
   -H "xi-api-key: $ELEVENLABS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"text": "[friendly] สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ แจ้งเรื่องที่ต้องการสอบถามได้เลยนะคะ", "model_id": "eleven_v4"}' \
+  -d '{"model_id": "eleven_v4", "inputs": [{"voice_id": "En81wtoi0r2WEiUlDTwo", "text": "[friendly] สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ แจ้งเรื่องที่ต้องการสอบถามได้เลยนะคะ"}]}' \
   --output khem_thai.mp3
 ```
 
@@ -39,4 +41,4 @@ curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo" 
 - **Sawasdee - Thai Narrator & Reviewer** (`voice_id`: `LILq5yR811xnLoaLrdK1`) — https://maciousx.github.io/Sawasdee-voice/
 
 ---
-*Independent showcase repository. Not affiliated with ElevenLabs.*
+*Made by the team behind the Khem and Sawasdee voices. Not affiliated with ElevenLabs.*

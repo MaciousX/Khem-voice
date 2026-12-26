@@ -4,7 +4,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.elevenlabs.io/v1/text-to-speech/En81wtoi0r2WEiUlDTwo",
+        "url": "https://api.elevenlabs.io/v1/text-to-dialogue",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -20,7 +20,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"text\": \"[excited] \" + $json.script,\n  \"model_id\": \"eleven_v4\"\n}",
+        "jsonBody": "={{ JSON.stringify({ model_id: 'eleven_v4', inputs: [{ text: '[excited] ' + $json.script, voice_id: 'En81wtoi0r2WEiUlDTwo' }] }) }}",
         "options": {
           "response": {
             "response": {
@@ -34,7 +34,10 @@
       "name": "ElevenLabs Thai TTS (Khem)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [420, 300]
+      "position": [
+        420,
+        300
+      ]
     }
   ],
   "connections": {}

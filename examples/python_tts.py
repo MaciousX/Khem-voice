@@ -21,8 +21,11 @@ TEXT = (
 
 def main() -> None:
     api_key = os.environ["ELEVENLABS_API_KEY"]
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
-    payload = json.dumps({"text": TEXT, "model_id": MODEL_ID}).encode("utf-8")
+    # eleven_v4 is served by the Text to Dialogue endpoint
+    url = "https://api.elevenlabs.io/v1/text-to-dialogue"
+    payload = json.dumps(
+        {"model_id": MODEL_ID, "inputs": [{"text": TEXT, "voice_id": VOICE_ID}]}
+    ).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=payload,
