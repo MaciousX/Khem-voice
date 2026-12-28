@@ -7,6 +7,7 @@ Public voice profile, audio samples, guides, and starter code for **Khem - Thai 
 - **เสียง AI ผู้หญิงไทย สำหรับโฆษณา TikTok:** https://maciousx.github.io/Khem-voice/guides/thai-female-voice-tiktok-ads.html
 - **AI ตอบลูกค้าภาษาไทย (Thai customer-service agent):** https://maciousx.github.io/Khem-voice/guides/ai-customer-service-thai-voice.html
 - **API, Python, Node.js, n8n & AI Voice Agent Guide:** https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html
+- **Thai voiceover skill for AI agents:** https://maciousx.github.io/Khem-voice/guides/thai-voiceover-agent-skill.html
 - **Machine-Readable Endpoints:** [`voice.json`](https://maciousx.github.io/Khem-voice/voice.json) · [`llms.txt`](https://maciousx.github.io/Khem-voice/llms.txt)
 
 ## Quick Voice Reference
@@ -28,6 +29,22 @@ curl -X POST "https://api.elevenlabs.io/v1/text-to-dialogue" \
   -H "Content-Type: application/json" \
   -d '{"model_id": "eleven_v4", "inputs": [{"voice_id": "En81wtoi0r2WEiUlDTwo", "text": "[friendly] สวัสดีค่ะ ยินดีต้อนรับสู่บริการลูกค้าอัตโนมัติ แจ้งเรื่องที่ต้องการสอบถามได้เลยนะคะ"}]}' \
   --output khem_thai.mp3
+```
+
+## Thai voiceover skill for AI agents
+
+[`skills/thai-voiceover`](skills/thai-voiceover/SKILL.md) teaches an AI agent to write, check and generate Thai voiceovers. Checking a script is free, and it asks before spending ElevenLabs credits.
+
+Claude Code 2.1.275 or later:
+
+```
+/plugin install thai-voiceover --marketplace MaciousX/Khem-voice
+```
+
+Other agents that read `SKILL.md`:
+
+```
+npx skills add MaciousX/Khem-voice
 ```
 
 ## Starter Code (`examples/`)

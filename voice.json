@@ -36,7 +36,14 @@
     "thai_voice_guide": "https://maciousx.github.io/Khem-voice/guides/thai-voice-guide.html",
     "tiktok_ads_guide": "https://maciousx.github.io/Khem-voice/guides/thai-female-voice-tiktok-ads.html",
     "customer_service_guide": "https://maciousx.github.io/Khem-voice/guides/ai-customer-service-thai-voice.html",
-    "api_n8n_agent_guide": "https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html"
+    "api_n8n_agent_guide": "https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html",
+    "agent_skill_guide": "https://maciousx.github.io/Khem-voice/guides/thai-voiceover-agent-skill.html"
+  },
+  "agent_skill": {
+    "name": "thai-voiceover",
+    "source": "https://github.com/MaciousX/Khem-voice/tree/main/skills/thai-voiceover",
+    "install_claude_code": "/plugin install thai-voiceover --marketplace MaciousX/Khem-voice",
+    "install_other_agents": "npx skills add MaciousX/Khem-voice"
   },
   "llms_txt": "https://maciousx.github.io/Khem-voice/llms.txt",
   "companion_male_voice": {
@@ -44,6 +51,6 @@
     "voice_id": "LILq5yR811xnLoaLrdK1",
     "profile_page": "https://maciousx.github.io/Sawasdee-voice/"
   },
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-28",
   "note": "This page is not an ElevenLabs website."
 }

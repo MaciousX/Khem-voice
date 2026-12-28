@@ -1,0 +1,14 @@
+{
+  "name": "khem-voice",
+  "description": "Thai voiceover skill for AI agents: write, check and generate Thai speech with ElevenLabs.",
+  "owner": { "name": "MaciousX" },
+  "plugins": [
+    {
+      "name": "thai-voiceover",
+      "source": "./",
+      "description": "Write, check and generate natural Thai voiceovers with ElevenLabs: TikTok ads, product reviews, explainers and Thai voice agents. Default voices are Khem (female) and Sawasdee (male).",
+      "homepage": "https://maciousx.github.io/Khem-voice/guides/thai-voiceover-agent-skill.html",
+      "keywords": ["thai", "voiceover", "text-to-speech", "elevenlabs", "tiktok"]
+    }
+  ]
+}

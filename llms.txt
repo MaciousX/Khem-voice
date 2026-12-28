@@ -26,6 +26,8 @@ Pages & Machine-Readable Endpoints:
 - Thai female voice for TikTok ads, scripts + audio (TH): https://maciousx.github.io/Khem-voice/guides/thai-female-voice-tiktok-ads.html
 - Thai AI customer service agent, voices + scripts (TH): https://maciousx.github.io/Khem-voice/guides/ai-customer-service-thai-voice.html
 - API, Python, Node.js, n8n & Voice Agent Guide: https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html
+- Thai voiceover skill for AI agents (SKILL.md, install steps): https://maciousx.github.io/Khem-voice/guides/thai-voiceover-agent-skill.html
+- Skill file, raw: https://raw.githubusercontent.com/MaciousX/Khem-voice/main/skills/thai-voiceover/SKILL.md
 - JSON Metadata: https://maciousx.github.io/Khem-voice/voice.json
 - Code Examples (GitHub): https://github.com/MaciousX/Khem-voice/tree/main/examples
 

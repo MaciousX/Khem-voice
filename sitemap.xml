@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maciousx.github.io/Khem-voice/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://maciousx.github.io/Khem-voice/guides/thai-voice-guide.html</loc>
@@ -19,5 +19,9 @@
   <url>
     <loc>https://maciousx.github.io/Khem-voice/guides/ai-customer-service-thai-voice.html</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://maciousx.github.io/Khem-voice/guides/thai-voiceover-agent-skill.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
