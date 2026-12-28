@@ -58,7 +58,7 @@ Thai is listed for `eleven_v4`, `eleven_v4_turbo` and `eleven_v3`. It is not lis
 - **A space is a breath.** Thai has no spaces between words. Put one only where a speaker would pause.
 - **One mood tag, at the very start.** `[friendly]` for reviews and agents, `[excited]` for promos, `[cheerful]` for live selling, `[calm]` for explainers.
 - **Talk to one friend.** A list of features read one by one sounds like a brochure. Say who it is for, what changed, then what to do next.
-- **Plan about 12 characters per second**, spaces excluded. Six Khem demos ran from 10.5 (calm) to 12.6 (excited), so 15 seconds is roughly 175 characters. `[speaking fast]` gained only about 10% in our test, so shorten the script instead.
+- **Plan about 10 characters per second**, spaces excluded, so 15 seconds is roughly 150 characters. Fourteen Khem clips ran from 8.5 (numbered lists with many pauses) to 12.3 (one steady announcement). The script counts the pauses for you. `[speaking fast]` gained only about 10% in our test, so shorten the script instead.
 - **Keep English brand and ingredient names in English**, such as `Niacinamide` or `Flash Sale`.
 - **Prices:** `399 บาท` is safest. In one test Khem also read `1,290.-`, `50%` and `กทม.` correctly, but always listen to them.
 

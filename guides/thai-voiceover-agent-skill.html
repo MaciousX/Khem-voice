@@ -137,7 +137,7 @@ a{color:inherit}
     <pre>$ node scripts/thai-tts.mjs --voice sawasdee --text "ลองดูนะค่ะ [excited] เนื้อบางเบาทาแล้ว…"
 
 Voice:      sawasdee (LILq5yR811xnLoaLrdK1)
-Length:     105 spoken characters, about 9.0 s
+Length:     105 spoken characters, about 8.8 s
 WARNING:    "นะค่ะ" is a misspelling. Write "นะคะ".
 WARNING:    Male voice, but the script says "ค่ะ/คะ". Use "ครับ".
 WARNING:    The mood tag is not at the start of the script.
@@ -162,7 +162,7 @@ Dry run: nothing sent, no credits used. Add --yes to generate.</pre>
     <h2>The Thai rules it follows</h2>
     <ul>
       <li><strong>Model:</strong> <code>eleven_v4</code> for recorded clips and <code>eleven_v4_turbo</code> for live agents. Multilingual v2 and Flash v2.5 don't list Thai (<a href="https://elevenlabs.io/docs/overview/models" rel="noopener">ElevenLabs models page</a>, checked 28 Dec 2026).</li>
-      <li><strong>Length:</strong> about 12 Thai characters per second without spaces. Six Khem demos ran from 10.5 to 12.6, so 15 seconds is roughly 175 characters.</li>
+      <li><strong>Length:</strong> about 10 Thai characters per second without spaces, so 15 seconds is roughly 150 characters. Fourteen Khem clips ran from 8.5 (lists with many pauses) to 12.3 (one steady announcement).</li>
       <li><strong>Pauses:</strong> a space is a breath. Put one only where a speaker would pause.</li>
       <li><strong>Mood:</strong> one tag at the start, such as <code>[friendly]</code> or <code>[excited]</code>.</li>
       <li><strong>Politeness:</strong> <span lang="th">ค่ะ / คะ</span> for a female voice, <span lang="th">ครับ</span> for a male voice.</li>

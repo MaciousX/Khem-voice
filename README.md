@@ -4,6 +4,7 @@ Public voice profile, audio samples, guides, and starter code for **Khem - Thai 
 
 - **Live Profile & 7 Audio Demos:** https://maciousx.github.io/Khem-voice/
 - **Thai Voice Selection Guide (TH/EN):** https://maciousx.github.io/Khem-voice/guides/thai-voice-guide.html
+- **วิธีทำคลิป AI เสียงไทยครั้งแรก (มือใหม่):** https://maciousx.github.io/Khem-voice/guides/ai-video-thai-voice-beginner.html
 - **เสียง AI ผู้หญิงไทย สำหรับโฆษณา TikTok:** https://maciousx.github.io/Khem-voice/guides/thai-female-voice-tiktok-ads.html
 - **AI ตอบลูกค้าภาษาไทย (Thai customer-service agent):** https://maciousx.github.io/Khem-voice/guides/ai-customer-service-thai-voice.html
 - **API, Python, Node.js, n8n & AI Voice Agent Guide:** https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html

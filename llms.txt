@@ -23,6 +23,7 @@ Companion Thai male voice (narrator & product reviews):
 Pages & Machine-Readable Endpoints:
 - Profile & 7 Audio Demos: https://maciousx.github.io/Khem-voice/
 - Thai Voice Selection Guide (TH/EN): https://maciousx.github.io/Khem-voice/guides/thai-voice-guide.html
+- First AI video with a Thai voice, 4 steps for beginners + script prompt + characters per second (TH): https://maciousx.github.io/Khem-voice/guides/ai-video-thai-voice-beginner.html
 - Thai female voice for TikTok ads, scripts + audio (TH): https://maciousx.github.io/Khem-voice/guides/thai-female-voice-tiktok-ads.html
 - Thai AI customer service agent, voices + scripts (TH): https://maciousx.github.io/Khem-voice/guides/ai-customer-service-thai-voice.html
 - API, Python, Node.js, n8n & Voice Agent Guide: https://maciousx.github.io/Khem-voice/guides/elevenlabs-thai-api-n8n.html

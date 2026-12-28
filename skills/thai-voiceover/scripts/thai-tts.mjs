@@ -12,7 +12,9 @@ const VOICES = {
   khem: { id: 'En81wtoi0r2WEiUlDTwo', gender: 'female' }, // Khem - Thai Female Reviewer & Ads
   sawasdee: { id: 'LILq5yR811xnLoaLrdK1', gender: 'male' }, // Sawasdee - Thai Narrator & Reviewer
 };
-const CHARS_PER_SECOND = 11.7; // average of 6 Khem eleven_v4 demos (10.5 to 12.6), spaces excluded
+// Fitted on 14 Khem eleven_v4 clips: 5% average error, 13% at worst. Lists with many pauses run slower.
+const CHARS_PER_SECOND = 12.2; // spaces excluded
+const SECONDS_PER_SPACE = 0.24;
 const MAX_CHARS = 2000; // per-request limit ElevenLabs recommends for text-to-dialogue
 const LONG_RUN = 60; // Thai characters in a row with no space to breathe
 
@@ -49,6 +51,8 @@ if (!Number.isInteger(takes) || takes < 1 || takes > 4) fail('--takes must be 1 
 
 const spoken = text.replace(/\[[^\]]*\]/g, ' ').trim();
 const spokenChars = [...spoken.replace(/\s/g, '')].length;
+const spaces = (spoken.match(/\s+/g) ?? []).length;
+const seconds = spokenChars / CHARS_PER_SECOND + spaces * SECONDS_PER_SPACE;
 if (!spokenChars) fail('the script is empty');
 
 const warnings = [];
@@ -66,7 +70,7 @@ const listen = [...new Set(spoken.match(/[0-9๐-๙][0-9๐-๙,.%:/-]*|(?:[ก
 
 const chars = [...text].length;
 console.log(`Voice:      ${opt.voice} (${voiceId})`);
-console.log(`Length:     ${spokenChars} spoken characters, about ${(spokenChars / CHARS_PER_SECOND).toFixed(1)} s`);
+console.log(`Length:     ${spokenChars} spoken characters, about ${seconds.toFixed(1)} s`);
 console.log(`To send:    ${chars} characters x ${takes} take(s) = ${chars * takes}`);
 for (const w of warnings) console.log(`WARNING:    ${w}`);
 if (listen.length) console.log(`Listen for: ${listen.join(' | ')}`);
